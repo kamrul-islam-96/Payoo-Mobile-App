@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payooo Mobile App</title>
+    
+    <!-- tailwind css -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  </head>
+  <body
+    class="bg-[#f4f5f7] h-[100vh] flex flex-col items-center justify-center"
+  >
+    <div
+      class="w-[316px] h-[130px] bg-[url(./assets/bg.png)] bg-cover flex items-center justify-center"
+    >
+      <img src="./assets/Group.png" alt="" />
+    </div>
+
+    <div>
+      <form class="w-[402px] bg-white p-[32px] rounded-lg">
+        <label class="inline-block font-bold mb-3">Mobile Number</label>
+        <br />
+        <input
+          id="mobile-number"
+          type="text"
+          class="w-full py-[14px] pl-[20px] rounded-3xl border-0 bg-[#F4F5F7] focus:outline-gray-300 mb-4"
+          placeholder="Enter Your Mobile Number"
+        />
+
+        <br />
+
+        <label class="inline-block font-bold mb-3">Enter 4 Digit Pin</label>
+        <br />
+        <input
+          id="pin-number"
+          type="text"
+          class="w-full py-[14px] pl-[20px] rounded-3xl border-0 bg-[#F4F5F7] focus:outline-gray-300 mb-4"
+          placeholder="Enter 4 Digit Pin"
+        />
+
+        <br />
+
+        <button
+          id="login-btn"
+          class="w-full py-[14px] rounded-3xl border-0 bg-[#0874F2] text-white cursor-pointer"
+        >
+          Login
+        </button>
+      </form>
+    </div>
+    <script src="./index.js"></script>
+  </body>
+</html>

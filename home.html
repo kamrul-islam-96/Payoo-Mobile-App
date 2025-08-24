@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payooo Mobile App</title>
+
+    <!-- daisyUi Cdn -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+
+    <!-- tailwind css -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- font awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body class="h-[100vw] bg-[#f4f5f7]">
+    <section
+      class="w-[450px] bg-white mx-auto flex items-center justify-between py-[18px] px-[24px] border-b-2 border-gray-300"
+    >
+      <div class="flex items-center gap-2">
+        <img src="./assets/Group.png" alt="" class="w-[50px]" />
+        <div>
+          <h1 class="text-[18px] font-extrabold">
+            $ <span id="balance">45000</span>
+          </h1>
+          <p>Available Balance</p>
+        </div>
+      </div>
+
+      <button
+        class="py-[10px] px-[12px] rounded-lg border-2 border-gray-300 text-gray-500 cursor-pointer"
+      >
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        Logout
+      </button>
+    </section>
+
+    <section class="w-[450px] px-6 pt-8 pb-6 bg-white mx-auto rounded-b-2xl">
+      <h1 class="text-[24px] font-bold">🔥 Welcome to Payooo!</h1>
+      <p class="pt-3 pb-6">
+        Enjoy easy and convenient financial services with us. Cashout charge is
+        low and
+      </p>
+
+      <div class="grid grid-cols-3 gap-4">
+        <div
+          id="add-money-section"
+          class="border-2 border-gray-300 py-5 px-[26] flex flex-col items-center justify-center rounded-lg cursor-pointer buttons"
+        >
+          <img src="./assets/wallet1.png" alt="" />
+          Add Money
+        </div>
+
+        <div 
+          id="cash-out-section"
+          class="border-2 border-gray-300 py-5 px-[26] flex flex-col items-center justify-center rounded-lg cursor-pointer buttons"
+        >
+          <img src="./assets/send1.png" alt="" />
+          Cashout
+        </div>
+
+        <div
+          id="transfer-money-section"
+          class="border-2 border-gray-300 py-5 px-[26] flex flex-col items-center justify-center rounded-lg cursor-pointer buttons"
+        >
+          <img src="./assets/money1.png" alt="" />
+          Transfer Money
+        </div>
+
+        <div
+          id="get-bonus-section"
+          class="border-2 border-gray-300 py-5 px-[26] flex flex-col items-center justify-center rounded-lg cursor-pointer buttons"
+        >
+          <img src="./assets/bonus1.png" alt="" />
+          Get Bonus
+        </div>
+
+        <div
+          id="pay-bill-section"
+          class="border-2 border-gray-300 py-5 px-[26] flex flex-col items-center justify-center rounded-lg cursor-pointer buttons"
+        >
+          <img src="./assets/purse1.png" alt="" />
+          Pay Bill
+        </div>
+        
+        <div
+          class="border-2 border-gray-300 py-5 px-[26] flex flex-col items-center justify-center rounded-lg"
+        >
+          <img src="./assets/transaction1.png" alt="" />
+          Transactions
+        </div>
+      </div>
+    </section>
+
+    <!-- add money section -->
+    <section id="add-money-form" class="hidden form">
+      <h1 class="text-center mt-8 text-[18px] font-bold">Add Money</h1>
+
+      <form class="w-[402px] bg-white p-8 rounded-lg mx-auto mt-4">
+        <div class="mb-4 relative">
+          <label class="inline-block font-semibold mb-3">Select a Bank</label>
+          <select
+            id="bank"
+            class="w-full py-[14px] pl-5 pr-12 rounded-3xl border-0 bg-[#F4F5F7] focus:outline-gray-300 appearance-none"
+          >
+            <option>Select Bank</option>
+            <option>AB Bank</option>
+            <option>IFIC Bank</option>
+            <option>Dutch Bangla Bank</option>
+          </select>
+          <span
+            class="absolute right-5 top-[38px] translate-y-1/2 pointer-events-none"
+          >
+            ▼
+          </span>
+        </div>
+
+        <div class="mb-4">
+          <label class="inline-block font-semibold mb-3"
+            >Bank Account Number</label
+          >
+          <input
+            id="bank-account-number"
+            type="text"
+            class="w-full py-[14px] pl-5 rounded-3xl border-0 bg-[#F4F5F7] focus:outline-gray-300"
+            placeholder="Enter 11 digit account number"
+          />
+        </div>
+
+        <div class="mb-4">
+          <label class="inline-block font-semibold mb-3">Amount to Add</label>
+          <input
+            id="add-money-input"
+            type="text"
+            class="w-full py-[14px] pl-5 rounded-3xl border-0 bg-[#F4F5F7] focus:outline-gray-300"
+            placeholder="Add Amount to withdraw"
+          />
+        </div>
+
+        <div class="mb-6">
+          <label class="inline-block font-semibold mb-3"
+            >Enter 4 Digit Pin</label
+          >
+          <input
+            id="add-pin-number"
+            type="password"
+            maxlength="4"
+            class="w-full py-[14px] pl-5 rounded-3xl border-0 bg-[#F4F5F7] focus:outline-gray-300"
+            placeholder="Enter your 4 digit PIN"
+          />
+        </div>
+
+        <button
+          id="add-money-btn"
+          class="w-full py-[14px] rounded-3xl border-0 bg-[#0874F2] text-white font-semibold cursor-pointer hover:bg-[#065ec1] transition"
+        >
+          Add Money
+        </button>
+      </form>
+    </section>
+
+    <!-- cash out section -->
+    <section id="cash-out-form" class="hidden form">
+      <h1 class="text-center mt-8 text-[18px] font-bold">Cash Out</h1>
+
+      <form class="w-[402px] bg-white p-8 rounded-lg mx-auto mt-4">
+        <div class="mb-4">
+          <label class="inline-block font-semibold mb-3">Agent Number</label>
+          <input
+            id="agent-number"
+            type="text"
+            class="w-full py-[14px] pl-5 rounded-3xl border-0 bg-[#F4F5F7] focus:outline-gray-300"
+            placeholder="Enter 11 digit account number"
+          />
+        </div>
+
+        <div class="mb-4">
+          <label class="inline-block font-semibold mb-3">Amount</label>
+          <input
+            id="withdraw-money-input"
+            type="text"
+            class="w-full py-[14px] pl-5 rounded-3xl border-0 bg-[#F4F5F7] focus:outline-gray-300"
+            placeholder="Enter amount to withdraw"
+          />
+        </div>
+
+        <div class="mb-6">
+          <label class="inline-block font-semibold mb-3"
+            >Enter 4 Digit Pin</label
+          >
+          <input
+            id="withdraw-pin-number"
+            type="password"
+            maxlength="4"
+            class="w-full py-[14px] pl-5 rounded-3xl border-0 bg-[#F4F5F7] focus:outline-gray-300"
+            placeholder="Enter your 4 digit PIN"
+          />
+        </div>
+
+        <button
+          id="cash-out-btn"
+          class="w-full py-[14px] rounded-3xl border-0 bg-[#0874F2] text-white font-semibold cursor-pointer hover:bg-[#065ec1] transition"
+        >
+          Withdraw Money
+        </button>
+      </form>
+    </section>
+
+    <!-- transfer money section -->
+    <section id="transfer-money-form" class="hidden form">
+      <h1 class="text-center mt-8 text-[18px] font-bold">Transfer Money</h1>
+
+      <form class="w-[402px] bg-white p-8 rounded-lg mx-auto mt-4">
+        <div class="mb-4">
+          <label class="inline-block font-semibold mb-3">User Account Number</label>
+          <input
+            id="user-number"
+            type="text"
+            class="w-full py-[14px] pl-5 rounded-3xl border-0 bg-[#F4F5F7] focus:outline-gray-300"
+            placeholder="Enter 11 digit number"
+          />
+        </div>
+
+        <div class="mb-4">
+          <label class="inline-block font-semibold mb-3">Amount</label>
+          <input
+            id="transfer-money-input"
+            type="text"
+            class="w-full py-[14px] pl-5 rounded-3xl border-0 bg-[#F4F5F7] focus:outline-gray-300"
+            placeholder="Enter amount to transfer"
+          />
+        </div>
+
+        <div class="mb-6">
+          <label class="inline-block font-semibold mb-3"
+            >Enter 4 Digit Pin</label
+          >
+          <input
+            id="transfer-pin-number"
+            type="password"
+            maxlength="4"
+            class="w-full py-[14px] pl-5 rounded-3xl border-0 bg-[#F4F5F7] focus:outline-gray-300"
+            placeholder="Enter your 4 digit PIN"
+          />
+        </div>
+
+        <button
+          id="send-money-btn"
+          class="w-full py-[14px] rounded-3xl border-0 bg-[#0874F2] text-white font-semibold cursor-pointer hover:bg-[#065ec1] transition"
+        >
+          Send Money
+        </button>
+      </form>
+    </section>
+
+    <!-- get bonus section -->
+     <section id="get-bonus-form" class="hidden form">
+      <h1 class="text-center mt-8 text-[18px] font-bold">Get Bonus</h1>
+
+      <form class="w-[402px] bg-white p-8 rounded-lg mx-auto mt-4">
+        <div class="mb-4">
+          <label class="inline-block font-semibold mb-3">Enter Bonus Coupon</label>
+          <input
+            id="coupon-number"
+            type="text"
+            class="w-full py-[14px] pl-5 rounded-3xl border-0 bg-[#F4F5F7] focus:outline-gray-300"
+            placeholder="Enter your coupon"
+          />
+        </div>
+
+        <button
+          id="get-bonus-btn"
+          class="w-full py-[14px] rounded-3xl border-0 bg-[#0874F2] text-white font-semibold cursor-pointer hover:bg-[#065ec1] transition"
+        >
+          Get Bonus
+        </button>
+      </form>
+    </section>
+
+    <!-- pay bill section -->
+     <section id="pay-bill-form" class="hidden form">
+      <h1 class="text-center mt-8 text-[18px] font-bold">Pay Bill</h1>
+
+      <form class="w-[402px] bg-white p-8 rounded-lg mx-auto mt-4">
+        <div class="mb-4 relative">
+          <label class="inline-block font-semibold mb-3">Select To Pay</label>
+          <select
+            id="bank"
+            class="w-full py-[14px] pl-5 pr-12 rounded-3xl border-0 bg-[#F4F5F7] focus:outline-gray-300 appearance-none"
+          >
+            <option>Select Bank</option>
+            <option>AB Bank</option>
+            <option>IFIC Bank</option>
+            <option>Dutch Bangla Bank</option>
+          </select>
+          <span
+            class="absolute right-5 top-[38px] translate-y-1/2 pointer-events-none"
+          >
+            ▼
+          </span>
+        </div>
+
+        <div class="mb-4">
+          <label class="inline-block font-semibold mb-3"
+            >Biller Account Number</label
+          >
+          <input
+            id="account-number"
+            type="text"
+            class="w-full py-[14px] pl-5 rounded-3xl border-0 bg-[#F4F5F7] focus:outline-gray-300"
+            placeholder="Enter account number"
+          />
+        </div>
+
+        <div class="mb-4">
+          <label class="inline-block font-semibold mb-3">Amount to Pay</label>
+          <input
+            id="pay-money-input"
+            type="text"
+            class="w-full py-[14px] pl-5 rounded-3xl border-0 bg-[#F4F5F7] focus:outline-gray-300"
+            placeholder="Add Amount to pay"
+          />
+        </div>
+
+        <div class="mb-6">
+          <label class="inline-block font-semibold mb-3"
+            >Enter 4 Digit Pin</label
+          >
+          <input
+            id="paybill-pin-number"
+            type="password"
+            maxlength="4"
+            class="w-full py-[14px] pl-5 rounded-3xl border-0 bg-[#F4F5F7] focus:outline-gray-300"
+            placeholder="Enter your 4 digit PIN"
+          />
+        </div>
+
+        <button
+          id="pay-bill-btn"
+          class="w-full py-[14px] rounded-3xl border-0 bg-[#0874F2] text-white font-semibold cursor-pointer hover:bg-[#065ec1] transition"
+        >
+          Pay Now
+        </button>
+      </form>
+    </section>
+
+
+    <script src="home.js"></script>
+  </body>
+</html>
